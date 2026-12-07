@@ -123,78 +123,81 @@ main {
   padding: 0 clamp(16px, 4vw, 24px);
 }
 
-section { padding: 56px 0; border-top: 1px solid var(--line); }
+section { padding: 64px 0; border-top: 1px solid var(--line); scroll-margin-top: 72px; }
 section.hero { border-top: 0; padding: 16vh 0 72px; }
 
-.label {
+/* Section headers: one large bold title per block, so every part of the page
+   is identifiable at a glance. */
+.sec-head { margin-bottom: 32px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+
+/* The name has to be the first thing anyone can read. */
+.name {
+  font-size: clamp(36px, 6vw, 64px);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  color: var(--fg);
+  margin-bottom: 10px;
+}
+.role { font-family: var(--mono); font-size: 12.5px; color: var(--dim); letter-spacing: 0.02em; margin-bottom: 32px; }
+.role::before { content: "● "; color: var(--accent); }
+
+.sec-title {
+  font-size: clamp(30px, 4.2vw, 40px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  color: var(--fg);
+}
+.sec-sub { margin-top: 12px; color: var(--dim); font-size: 15.5px; max-width: 620px; }
+
+/* Hero: a plain profile, then the research. */
+.profile { font-size: clamp(17px, 2vw, 19.5px); line-height: 1.55; color: #d6d5cf; max-width: 720px; }
+.profile a { color: var(--fg); border-color: rgba(236, 235, 230, 0.3); }
+.profile a:hover { border-color: var(--accent); }
+
+.hero-research { margin-top: 40px; max-width: 760px; }
+.hero-research .kicker {
   font-family: var(--mono);
   font-size: 12px;
-  font-weight: 400;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--dim);
-  margin-bottom: 28px;
+  margin-bottom: 12px;
 }
-.label::before { content: "● "; color: var(--accent); }
+.hero-research .lead { font-size: clamp(19px, 2.4vw, 24px); font-weight: 600; line-height: 1.3; letter-spacing: -0.02em; color: var(--fg); margin-bottom: 20px; text-wrap: balance; }
+.threads { list-style: none; display: grid; gap: 12px; }
+.threads li { font-size: 15.5px; line-height: 1.5; color: #c9c8c2; padding-left: 16px; border-left: 2px solid var(--line); }
+.threads li b { font-weight: 600; color: var(--fg); }
+.threads li.next { border-left-color: var(--accent); }
 
-h1 {
-  font-size: clamp(44px, 9vw, 96px);
-  font-weight: 500;
-  line-height: 0.98;
-  letter-spacing: -0.035em;
-  margin-bottom: 36px;
-}
-h1 .dim { color: var(--dim); }
-
-.lede { font-size: clamp(18px, 2.2vw, 22px); max-width: 680px; color: #d6d5cf; }
-.lede strong { font-weight: 500; color: var(--fg); }
-
-.cta {
-  margin-top: 36px;
-  font-size: clamp(20px, 2.6vw, 26px);
-  font-weight: 400;
-  letter-spacing: -0.01em;
-}
-.cta a { color: var(--accent); border-color: rgba(255, 90, 78, 0.4); white-space: nowrap; }
-
-.now {
-  margin-top: 28px;
-  font-family: var(--mono);
-  font-size: 12.5px;
-  color: var(--dim);
-}
-.now a { color: var(--fg); }
-
-.links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
 .links a {
-  font-family: var(--mono);
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  font-family: var(--sans);
+  font-size: 13.5px;
+  font-weight: 500;
   border: 1px solid var(--line);
   border-radius: 4px;
   padding: 8px 14px;
 }
 .links a:hover { border-color: var(--accent); }
 
-/* Approach */
-.thesis {
-  font-size: clamp(26px, 4vw, 40px);
-  font-weight: 400;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  max-width: 760px;
-  margin-bottom: 48px;
-}
-.thesis .dim { color: var(--dim); }
-.pillars { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
-.pillars .num { font-family: var(--mono); font-size: 12px; color: var(--accent); }
-.pillars h3 { font-weight: 500; font-size: 18px; margin: 6px 0 8px; }
-.pillars p { color: #c9c8c2; font-size: 15.5px; }
 
 /* Use cases */
-.intro { color: #c9c8c2; max-width: 640px; margin: -12px 0 32px; }
-.group { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--dim); margin: 40px 0 14px; }
+.group {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--fg);
+  margin: 48px 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.group::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.group:first-of-type { margin-top: 0; }
 .cases { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
 .case {
   background: var(--card);
@@ -220,7 +223,7 @@ h1 .dim { color: var(--dim); }
 .case:hover { border-color: rgba(255, 90, 78, 0.35); }
 .case:hover::before { opacity: 1; }
 .tag { font-family: var(--mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); }
-.case h3 { font-weight: 500; font-size: 18px; line-height: 1.3; }
+.case h3 { font-weight: 600; font-size: 18.5px; line-height: 1.3; letter-spacing: -0.01em; }
 .case p { color: #c9c8c2; font-size: 15.5px; }
 .case .result { font-family: var(--mono); font-size: 12.5px; color: var(--fg); margin-top: auto; padding-top: 10px; border-top: 1px dashed var(--line); }
 .case .used { font-family: var(--mono); font-size: 12px; color: var(--dim); }
@@ -228,9 +231,9 @@ h1 .dim { color: var(--dim); }
 /* Entry lists */
 .entries { list-style: none; display: grid; gap: 34px; }
 .entries.compact { gap: 22px; }
-.entries > li { display: grid; grid-template-columns: 130px 1fr; gap: 20px; }
+.entries > li { display: grid; grid-template-columns: 152px 1fr; gap: 20px; }
 .when { font-family: var(--mono); font-size: 12px; color: var(--dim); padding-top: 5px; text-transform: uppercase; letter-spacing: 0.04em; }
-.title { font-weight: 500; font-size: 18px; border-bottom: 0; }
+.title { font-weight: 600; font-size: 19px; letter-spacing: -0.012em; line-height: 1.3; border-bottom: 0; }
 a.title { border-bottom: 1px solid var(--line); }
 .meta { font-family: var(--mono); font-size: 12.5px; color: var(--dim); margin: 4px 0 8px; }
 .entries p:not(.meta) { color: #c9c8c2; }
@@ -242,7 +245,7 @@ a.title { border-bottom: 1px solid var(--line); }
 
 /* Stack */
 .stack { list-style: none; display: grid; gap: 18px; }
-.stack > li { display: grid; grid-template-columns: 130px 1fr; gap: 20px; align-items: baseline; }
+.stack > li { display: grid; grid-template-columns: 152px 1fr; gap: 20px; align-items: baseline; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .chips span {
   font-family: var(--mono);
@@ -268,7 +271,7 @@ footer {
 }
 
 @media (max-width: 760px) {
-  .pillars, .cases { grid-template-columns: 1fr; }
+  .cases { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 640px) {
@@ -285,11 +288,11 @@ footer {
   <div class="cursor-glow" aria-hidden="true"></div>
 
   <header class="topbar">
-    <a class="mark" href="#top">HAK<span>©2026</span></a>
+    <a class="mark" href="#top">Haseeb Kollorath<span>©2026</span></a>
     <nav>
-      <a href="#use-cases">Use cases</a>
-      <a href="#research">Research</a>
+      <a href="#research">Publications</a>
       <a href="#experience">Experience</a>
+      <a href="#use-cases">Work</a>
       <a href="#stack">Stack</a>
       <a href="#talks">Talks</a>
       <a class="pill" href="mailto:haseeb.kollorath@gmail.com">Contact</a>
@@ -298,111 +301,33 @@ footer {
 
   <main id="top">
     <section class="hero">
-      <p class="label">Haseeb Abdullah Kollorath · Bangalore</p>
-      <h1>Agents, built for<br><span class="dim">the hard part.</span></h1>
-      <p class="lede">I build agents for problems that don't fit in a demo: <strong>coding agents that train ML models for hours</strong>, <strong>research agents that tune federated learning on Raspberry Pis for microgrid power forecasting</strong>, and <strong>security agents that triage live SOC incidents</strong>. Each one needed its own definition of "working", its own evaluation, and infrastructure that wouldn't fall over mid-run. That's the part I own.</p>
-      <p class="cta">Working on agents or the systems under them? <a href="mailto:haseeb.kollorath@gmail.com">Get in touch →</a></p>
-      <p class="now">Research: reliability and cost of long-running agents on serverless and edge systems, and bringing established systems techniques to new workloads.</p>
-      <p class="now">Research staff at <a href="https://dream-lab.in">DREAM:Lab, IISc</a> · with IBM Research · previously led projects at Harman DTS (now Wipro)</p>
+      <h1 class="name">Haseeb Abdullah Kollorath</h1>
+      <p class="role">Research Staff · DREAM:Lab, IISc · Bangalore</p>
+      <p class="profile">I am Research Staff (Project Associate II) at <a href="https://dream-lab.in">DREAM:Lab</a>, Department of Computational and Data Sciences, Indian Institute of Science, working with Prof. Yogesh Simmhan in collaboration with IBM Research. Before that, I spent two years at Harman DTS (now Wipro), where I led projects building production agents for security operations, document processing and data analysis.</p>
+      <div class="hero-research">
+        <p class="kicker">Research</p>
+        <p class="lead">Systems for agents: translating the non-determinism of LLMs into deterministic guarantees for the systems that support them.</p>
+        <ul class="threads">
+          <li><b>Serverless runtimes for long-running agents.</b> State management and asynchronous checkpoint/resume so agentic workflows, including tool calls that run for minutes to hours, can execute on short-lived serverless functions.</li>
+          <li><b>Durability for dynamic agentic workflows.</b> Recovery guarantees when agents spawn sub-agents and invoke tools at runtime, so a crash at any point neither loses work nor repeats side effects.</li>
+          <li><b>Agents as system designers.</b> LLM-driven evolutionary search for federated learning on physical devices (a 30-device Raspberry Pi fleet and NVIDIA Jetson boards), studying how device heterogeneity should shape the code and configurations the search produces.</li>
+          <li class="next"><b>Next: tool serving.</b> Whether tool-call arguments and runtime telemetry can predict execution cost and demand well enough to route and provision tool servers, including stateful ones such as coding sandboxes.</li>
+        </ul>
+      </div>
       <div class="links">
         <a href="https://github.com/Haseebae">GitHub</a>
         <a href="https://linkedin.com/in/haseeba3">LinkedIn</a>
+        <a href="https://scholar.google.com/citations?user=MtmWEt4AAAAJ">Google Scholar</a>
         <a href="https://arxiv.org/abs/2601.14735">arXiv</a>
         <a href="mailto:haseeb.kollorath@gmail.com">Email</a>
       </div>
     </section>
 
-    <section id="approach">
-      <h2 class="label">Approach</h2>
-      <p class="thesis">Using agents is easy. <span class="dim">Evaluating them, and the systems they run on, is hard, and what "good" means changes from one application to the next.</span></p>
-      <ol class="pillars">
-        <li>
-          <span class="num">01</span>
-          <h3>A research mindset</h3>
-          <p>I formalise the problem before building, benchmark against public baselines, and read agent traces rather than stopping at a leaderboard score. Claims come with reproducible experiments.</p>
-        </li>
-        <li>
-          <span class="num">02</span>
-          <h3>End-to-end ownership</h3>
-          <p>Problem statement, agent, tool environment, infrastructure, evaluation, and then the paper or the production deploy. Tech lead on four production agents at Harman; first author on FAME.</p>
-        </li>
-        <li>
-          <span class="num">03</span>
-          <h3>Systems foundations</h3>
-          <p>Serverless orchestration on AWS, FSDP and DeepSpeed training, Spark over 4&nbsp;TB of Common Crawl, federated learning on real edge hardware. Agents are distributed systems, and I treat them that way.</p>
-        </li>
-      </ol>
-    </section>
-
-    <section id="use-cases">
-      <h2 class="label">Where I've taken agents</h2>
-      <p class="intro">Every benchmark is a different kind of hard. Here's what each one stress-tested, and where I've run agents outside a benchmark.</p>
-
-      <p class="group">Benchmarks &amp; research workloads</p>
-      <ul class="cases">
-        <li class="case wide">
-          <span class="tag">MLE-Bench · coding &amp; ML-training agents</span>
-          <h3>Autonomous ML engineering that runs for hours</h3>
-          <p>Agents (MLZero) that write, run and debug Kaggle-style training code inside a coding sandbox I built and managed. Tool calls that block for minutes to hours break synchronous serverless orchestration, so FAME checkpoints agent and orchestrator state and resumes on callback without billing idle waits.</p>
-          <p class="result">Completes every iteration where Step Functions time out · 3.64–4.24× cheaper than AWS Durable Functions (agent level), 2.67–8.23× (orchestrator level)</p>
-        </li>
-        <li class="case">
-          <span class="tag">Microgrid power forecasting · research agents</span>
-          <h3>Agents that tune federated learning on real devices</h3>
-          <p>LLM-guided evolutionary search (OpenEvolve, AdaEvolve, Auto-FL-Research) tuning ML and systems knobs jointly, on Raspberry Pis, Jetsons and in simulation. The hard part: the sim-to-real gap, and cost-to-good-enough vs. cost-to-best.</p>
-          <p class="used">Also AIITS traffic analytics and CIFAR-100 · first author, in prep. with IBM Research</p>
-        </li>
-        <li class="case">
-          <span class="tag">LiveMCPBench · tool use at scale</span>
-          <h3>Agents picking from hundreds of live MCP tools</h3>
-          <p>Long tool outputs bloat context and cost. I cut MCP overhead with S3 handle passing and tool-output caching, and mapped ReAct, Reflexion and LLM Compiler onto stateless functions.</p>
-          <p class="used">Used in FAME (TSC, under review) and ICWS 2026</p>
-        </li>
-        <li class="case">
-          <span class="tag">τ-bench · conversational agents</span>
-          <h3>Multi-turn agents under policy, with simulated users</h3>
-          <p>Retail and airline customer-service tasks where the agent must hold state across a conversation and follow domain rules. A sharp test of running stateful agents on stateless infrastructure.</p>
-          <p class="used">Used in FAME, ICWS 2026 and the durability work</p>
-        </li>
-        <li class="case">
-          <span class="tag">GAIA · general assistants</span>
-          <h3>Durability when the plan is decided at runtime</h3>
-          <p>Workflow engines assume a known graph; real agents choose their next step on the fly. A write-ahead log and idempotent tool effects keep recovery correct wherever a crash lands. I contributed to identifying the right recovery protocols and benchmarked the cloud baselines.</p>
-          <p class="used">Durability work · third author, in preparation</p>
-        </li>
-      </ul>
-
-      <p class="group">In production</p>
-      <ul class="cases">
-        <li class="case">
-          <span class="tag">Security operations</span>
-          <h3>SOC incident-triage copilot</h3>
-          <p>Agent over Microsoft Sentinel and MISP, grounded in MITRE ATT&amp;CK, with RBAC on what it could read and act on. Its memory limits on long triage sessions are what led me to FAME.</p>
-          <p class="result">40% faster incident response · tech lead</p>
-        </li>
-        <li class="case">
-          <span class="tag">Document intelligence</span>
-          <h3>Invoice extraction with a fine-tuned VLM</h3>
-          <p>Qwen2.5-VL 3B with 4-bit QLoRA on a single A40, inside a multi-agent extraction and validation pipeline (Ray OCR, Prefect).</p>
-          <p class="result">78% F1, +14% over base, from 279 training samples · tech lead</p>
-        </li>
-        <li class="case">
-          <span class="tag">Healthcare analytics</span>
-          <h3>Human-in-the-loop hypothesis validation</h3>
-          <p>Agent that writes and runs Pandas/NumPy code in a sandbox, streams its reasoning, and asks the user to resolve ambiguous assumptions before concluding.</p>
-          <p class="result">50+ medical hypotheses validated · tech lead</p>
-        </li>
-        <li class="case">
-          <span class="tag">Regulatory authoring</span>
-          <h3>Hybrid RAG for ICH clinical guidelines</h3>
-          <p>Dense + sparse retrieval on Qdrant with query routing, gold-standard retrieval evals, and a reranker bake-off (cross-encoder, ColBERT, LLM).</p>
-          <p class="result">25% less manual effort · 30% fewer authoring errors</p>
-        </li>
-      </ul>
-    </section>
-
     <section id="research">
-      <h2 class="label">Research</h2>
+      <header class="sec-head">
+        <h2 class="sec-title">Research Publications</h2>
+      </header>
+      <p class="group">Systems for agents</p>
       <ol class="entries">
         <li>
           <span class="when">Under review</span>
@@ -421,19 +346,23 @@ footer {
           </div>
         </li>
         <li>
+          <span class="when">In submission</span>
+          <div>
+            <span class="title">Durability guarantees for dynamic agentic workflows</span>
+            <p class="meta">Third author</p>
+            <p>Crash consistency for agents whose workflow graph is only decided at runtime: each decision is committed to a write-ahead log before work is dispatched, tool effects carry idempotency keys, and crashes are injected at every point between commit and acknowledgement. I contributed to identifying the right recovery protocols and benchmarked the cloud baselines.</p>
+          </div>
+        </li>
+      </ol>
+
+      <p class="group">Federated learning on real devices</p>
+      <ol class="entries">
+        <li>
           <span class="when">In preparation</span>
           <div>
             <span class="title">Evolutionary Research Agents for Tuning Federated Learning on Real Devices</span>
             <p class="meta">First author · with IBM Research</p>
             <p>LLM-guided evolutionary search (OpenEvolve, AdaEvolve) for joint ML and systems tuning across simulated and physical federations of Raspberry Pis and Jetsons.</p>
-          </div>
-        </li>
-        <li>
-          <span class="when">In preparation</span>
-          <div>
-            <span class="title">Durability guarantees for dynamic agentic workflows</span>
-            <p class="meta">Third author</p>
-            <p>Crash consistency for agents whose workflow graph is only decided at runtime: each decision is committed to a write-ahead log before work is dispatched, tool effects carry idempotency keys, and crashes are injected at every point between commit and acknowledgement. I contributed to identifying the right recovery protocols and benchmarked the cloud baselines.</p>
           </div>
         </li>
         <li>
@@ -447,7 +376,9 @@ footer {
     </section>
 
     <section id="experience">
-      <h2 class="label">Experience</h2>
+      <header class="sec-head">
+        <h2 class="sec-title">Experience</h2>
+      </header>
       <ol class="entries">
         <li>
           <span class="when">Jan 2026 —</span>
@@ -507,8 +438,79 @@ footer {
       </ol>
     </section>
 
+    <section id="use-cases">
+      <header class="sec-head">
+        <h2 class="sec-title">Work</h2>
+        <p class="sec-sub">Every benchmark is a different kind of hard. Here's what each one stress-tested, and where I've run agents outside a benchmark.</p>
+      </header>
+
+      <p class="group">Benchmarks &amp; research workloads</p>
+      <ul class="cases">
+        <li class="case wide">
+          <span class="tag">MLE-Bench · coding &amp; ML-training agents</span>
+          <h3>Autonomous ML engineering that runs for hours</h3>
+          <p>Agents (MLZero) that write, run and debug Kaggle-style training code inside a coding sandbox I built and managed. Tool calls that block for minutes to hours break synchronous serverless orchestration, so FAME checkpoints agent and orchestrator state and resumes on callback without billing idle waits.</p>
+          <p class="result">Completes every iteration where Step Functions time out · 3.64–4.24× cheaper than AWS Durable Functions (agent level), 2.67–8.23× (orchestrator level)</p>
+        </li>
+        <li class="case">
+          <span class="tag">Microgrid power forecasting · research agents</span>
+          <h3>Agents that tune federated learning on real devices</h3>
+          <p>LLM-guided evolutionary search (OpenEvolve, AdaEvolve, Auto-FL-Research) tuning ML and systems knobs jointly, on Raspberry Pis, Jetsons and in simulation. The hard part: the sim-to-real gap, and cost-to-good-enough vs. cost-to-best.</p>
+          <p class="used">Also AIITS traffic analytics and CIFAR-100 · first author, in prep. with IBM Research</p>
+        </li>
+        <li class="case">
+          <span class="tag">LiveMCPBench · tool use at scale</span>
+          <h3>Agents picking from hundreds of live MCP tools</h3>
+          <p>Long tool outputs bloat context and cost. I cut MCP overhead with S3 handle passing and tool-output caching, and mapped ReAct, Reflexion and LLM Compiler onto stateless functions.</p>
+          <p class="used">Used in FAME (TSC, under review) and ICWS 2026</p>
+        </li>
+        <li class="case">
+          <span class="tag">τ-bench · conversational agents</span>
+          <h3>Multi-turn agents under policy, with simulated users</h3>
+          <p>Retail and airline customer-service tasks where the agent must hold state across a conversation and follow domain rules. A sharp test of running stateful agents on stateless infrastructure.</p>
+          <p class="used">Used in FAME, ICWS 2026 and the durability work</p>
+        </li>
+        <li class="case">
+          <span class="tag">GAIA · general assistants</span>
+          <h3>Durability when the plan is decided at runtime</h3>
+          <p>Workflow engines assume a known graph; real agents choose their next step on the fly. A write-ahead log and idempotent tool effects keep recovery correct wherever a crash lands. I contributed to identifying the right recovery protocols and benchmarked the cloud baselines.</p>
+          <p class="used">Durability work · third author, in submission</p>
+        </li>
+      </ul>
+
+      <p class="group">In production</p>
+      <ul class="cases">
+        <li class="case">
+          <span class="tag">Security operations</span>
+          <h3>SOC incident-triage copilot</h3>
+          <p>Agent over Microsoft Sentinel and MISP, grounded in MITRE ATT&amp;CK, with RBAC on what it could read and act on. Its memory limits on long triage sessions are what led me to FAME.</p>
+          <p class="result">40% faster incident response · tech lead</p>
+        </li>
+        <li class="case">
+          <span class="tag">Document intelligence</span>
+          <h3>Invoice extraction with a fine-tuned VLM</h3>
+          <p>Qwen2.5-VL 3B with 4-bit QLoRA on a single A40, inside a multi-agent extraction and validation pipeline (Ray OCR, Prefect).</p>
+          <p class="result">78% F1, +14% over base, from 279 training samples · tech lead</p>
+        </li>
+        <li class="case">
+          <span class="tag">Healthcare analytics</span>
+          <h3>Human-in-the-loop hypothesis validation</h3>
+          <p>Agent that writes and runs Pandas/NumPy code in a sandbox, streams its reasoning, and asks the user to resolve ambiguous assumptions before concluding.</p>
+          <p class="result">50+ medical hypotheses validated · tech lead</p>
+        </li>
+        <li class="case">
+          <span class="tag">Regulatory authoring</span>
+          <h3>Hybrid RAG for ICH clinical guidelines</h3>
+          <p>Dense + sparse retrieval on Qdrant with query routing, gold-standard retrieval evals, and a reranker bake-off (cross-encoder, ColBERT, LLM).</p>
+          <p class="result">25% less manual effort · 30% fewer authoring errors</p>
+        </li>
+      </ul>
+    </section>
+
     <section id="stack">
-      <h2 class="label">Stack</h2>
+      <header class="sec-head">
+        <h2 class="sec-title">Stack</h2>
+      </header>
       <ul class="stack">
         <li>
           <span class="when">Agent benchmarks</span>
@@ -546,7 +548,9 @@ footer {
     </section>
 
     <section id="talks">
-      <h2 class="label">Talks &amp; Workshops</h2>
+      <header class="sec-head">
+        <h2 class="sec-title">Talks &amp; workshops</h2>
+      </header>
       <ol class="entries compact">
         <li>
           <span class="when">Aug — Dec 2026</span>
@@ -576,7 +580,9 @@ footer {
     </section>
 
     <section id="projects">
-      <h2 class="label">Projects</h2>
+      <header class="sec-head">
+        <h2 class="sec-title">Projects</h2>
+      </header>
       <ol class="entries compact">
         <li>
           <span class="when">2025</span>
